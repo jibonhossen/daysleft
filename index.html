@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Year Countdown</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for a nice typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styles for the page and flip animation */
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            perspective: 1000px;
+        }
+
+        /* The container for each flip card */
+        .flip-card {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* The main animated box */
+        .flip-box {
+            position: relative;
+            width: 120px; /* Increased base width */
+            height: 100px;
+            font-size: 4rem;
+            font-weight: 900;
+            line-height: 102px; /* Adjusted for better vertical alignment */
+            text-align: center;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transform-style: preserve-3d; /* Helps with 3D rendering */
+        }
+
+        .flip-box[data-unit="days"] {
+            width: 180px; /* Extra width for 3-digit days */
+        }
+
+        /* The top and bottom halves of the card */
+        .flip-box .top, .flip-box .bottom,
+        .flip-box .top-flip, .flip-box .bottom-flip {
+            position: absolute;
+            width: 100%;
+            height: 50%;
+            left: 0;
+            overflow: hidden;
+            backface-visibility: hidden;
+        }
+
+        .flip-box .top, .flip-box .top-flip {
+            top: 0;
+            background-color: #1a1a2e;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+            border-top-left-radius: 0.75rem;
+            border-top-right-radius: 0.75rem;
+            color: #e0e0e0;
+        }
+
+        .flip-box .bottom, .flip-box .bottom-flip {
+            bottom: 0;
+            background-color: #16213e;
+            border-bottom-left-radius: 0.75rem;
+            border-bottom-right-radius: 0.75rem;
+            color: #c0c0c0;
+        }
+        
+        .flip-box .bottom span, .flip-box .bottom-flip span {
+            display: block;
+            transform: translateY(-50%);
+        }
+
+        /* The animated flip elements */
+        .flip-box .top-flip {
+            transform-origin: 50% 100%;
+            animation: flip-top 0.3s ease-in;
+        }
+
+        .flip-box .bottom-flip {
+            transform-origin: 50% 0%;
+            animation: flip-bottom 0.3s ease-out 0.3s;
+            transform: rotateX(90deg);
+        }
+
+        @keyframes flip-top {
+            100% {
+                transform: rotateX(-90deg);
+            }
+        }
+
+        @keyframes flip-bottom {
+            100% {
+                transform: rotateX(0deg);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-gray-900 via-purple-900 to-gray-900 min-h-screen flex flex-col items-center justify-center p-4">
+
+    <div class="text-center text-white mb-8">
+        <h1 id="main-title" class="text-4xl md:text-6xl font-extrabold mb-2 tracking-tight">Countdown to 2026</h1>
+        <p id="quote-display" class="text-xl md:text-2xl text-purple-100 font-medium mt-6 max-w-2xl mx-auto bg-black/20 backdrop-blur-sm p-6 rounded-2xl border border-purple-400/30 shadow-lg"></p>
+    </div>
+
+    <!-- Input section to set a custom year -->
+    <div class="flex flex-wrap justify-center items-center space-x-2 my-8 bg-white/10 p-4 rounded-xl shadow-lg">
+        <input type="number" id="year-input" placeholder="Enter year..." value="2026" class="w-32 bg-gray-700 text-white text-center text-lg font-semibold border border-purple-400 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-purple-400 transition">
+        <button id="start-btn" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded-lg transition-transform transform hover:scale-105">
+            Start Countdown
+        </button>
+    </div>
+
+    <!-- Countdown Timer Display -->
+    <div id="countdown-container" class="flex flex-wrap justify-center items-center gap-4 md:gap-8 bg-black/20 backdrop-blur-sm p-8 rounded-2xl border border-purple-400/30 shadow-lg">
+        <!-- Days -->
+        <div class="flip-card">
+            <div class="flip-box" data-unit="days">
+                <div class="top">000</div>
+                <div class="bottom"><span>000</span></div>
+            </div>
+            <span class="text-white text-sm md:text-lg font-medium mt-3">DAYS</span>
+        </div>
+        <!-- Hours -->
+        <div class="flip-card">
+            <div class="flip-box" data-unit="hours">
+                <div class="top">00</div>
+                <div class="bottom"><span>00</span></div>
+            </div>
+            <span class="text-white text-sm md:text-lg font-medium mt-3">HOURS</span>
+        </div>
+        <!-- Minutes -->
+        <div class="flip-card">
+            <div class="flip-box" data-unit="minutes">
+                <div class="top">00</div>
+                <div class="bottom"><span>00</span></div>
+            </div>
+            <span class="text-white text-sm md:text-lg font-medium mt-3">MINUTES</span>
+        </div>
+        <!-- Seconds -->
+        <div class="flip-card">
+            <div class="flip-box" data-unit="seconds">
+                <div class="top">00</div>
+                <div class="bottom"><span>00</span></div>
+            </div>
+            <span class="text-white text-sm md:text-lg font-medium mt-3">SECONDS</span>
+        </div>
+    </div>
+    
+    <!-- Celebration message container -->
+    <div id="celebration" class="hidden text-center text-white mt-12">
+        <h2 class="text-5xl font-bold text-yellow-300">Happy New Year!</h2>
+        <p class="text-2xl mt-2">Welcome to the new beginning!</p>
+    </div>
+
+
+    <script>
+        let countdownInterval;
+
+        const yearInput = document.getElementById('year-input');
+        const startBtn = document.getElementById('start-btn');
+        const mainTitle = document.getElementById('main-title');
+        const countdownContainer = document.getElementById('countdown-container');
+        const celebrationContainer = document.getElementById('celebration');
+        
+        const quotes = [
+            "The best way to predict the future is to create it.",
+            "Believe you can and you're halfway there.",
+            "The secret of getting ahead is getting started.",
+            "It does not matter how slowly you go as long as you do not stop.",
+            "Your limitation is only your imagination.",
+            "The future belongs to those who believe in the beauty of their dreams.",
+            "Strive for progress, not perfection.",
+            "The only way to do great work is to love what you do."
+        ];
+
+        // Function to display a random quote
+        function displayRandomQuote() {
+            const quoteDisplay = document.getElementById('quote-display');
+            const randomIndex = Math.floor(Math.random() * quotes.length);
+            quoteDisplay.textContent = `"${quotes[randomIndex]}"`;
+        }
+
+        // A simple notification function to replace alert()
+        function showNotification(message, isError = false) {
+            const notification = document.createElement('div');
+            notification.textContent = message;
+            notification.className = `fixed top-5 right-5 p-4 rounded-lg shadow-lg text-white transition-opacity duration-300 z-50 ${isError ? 'bg-red-500' : 'bg-purple-500'}`;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                setTimeout(() => {
+                    notification.remove();
+                }, 300);
+            }, 3000);
+        }
+
+        // Function to create and trigger the flip animation
+        function flip(flipBox, newValue) {
+            const topHalf = flipBox.querySelector(".top");
+            const bottomHalf = flipBox.querySelector(".bottom");
+            const topFlip = document.createElement("div");
+            topFlip.classList.add("top-flip");
+            const bottomFlip = document.createElement("div");
+            bottomFlip.classList.add("bottom-flip");
+            bottomFlip.innerHTML = `<span>${newValue}</span>`;
+
+            const currentValue = topHalf.innerText;
+            if (newValue === currentValue) return;
+
+            topHalf.innerText = currentValue;
+            bottomHalf.innerHTML = `<span>${currentValue}</span>`;
+            topFlip.innerText = currentValue;
+            
+            topFlip.addEventListener("animationend", () => {
+                topHalf.innerText = newValue;
+                topFlip.remove();
+            });
+
+            bottomFlip.addEventListener("animationend", () => {
+                bottomHalf.innerHTML = `<span>${newValue}</span>`;
+                bottomFlip.remove();
+            });
+
+            flipBox.append(topFlip, bottomFlip);
+        }
+
+        // Function to start the countdown
+        function startCountdown(targetYear) {
+            if (countdownInterval) {
+                clearInterval(countdownInterval);
+            }
+            const targetDate = new Date(`Jan 1, ${targetYear} 00:00:00`).getTime();
+            mainTitle.textContent = `Countdown to ${targetYear}`;
+            countdownContainer.classList.remove('hidden');
+            celebrationContainer.classList.add('hidden');
+
+            function update() {
+                const now = new Date().getTime();
+                const distance = targetDate - now;
+
+                if (distance < 0) {
+                    clearInterval(countdownInterval);
+                    countdownContainer.classList.add('hidden');
+                    celebrationContainer.classList.remove('hidden');
+                    mainTitle.textContent = `Welcome to ${targetYear}!`;
+                    return;
+                }
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                flip(document.querySelector('[data-unit="days"]'), days.toString().padStart(3, '0'));
+                flip(document.querySelector('[data-unit="hours"]'), hours.toString().padStart(2, '0'));
+                flip(document.querySelector('[data-unit="minutes"]'), minutes.toString().padStart(2, '0'));
+                flip(document.querySelector('[data-unit="seconds"]'), seconds.toString().padStart(2, '0'));
+            }
+            update(); // run once immediately
+            countdownInterval = setInterval(update, 1000);
+        }
+
+        // Event listener for the start button
+        startBtn.addEventListener('click', () => {
+            const year = parseInt(yearInput.value);
+            if (!isNaN(year) && year > new Date().getFullYear()) {
+                startCountdown(year);
+            } else {
+                showNotification('Please enter a valid year in the future.', true);
+            }
+        });
+
+        // Initial actions on page load
+        startCountdown(2026);
+        displayRandomQuote();
+    </script>
+
+</body>
+</html>
+
+
+
+
